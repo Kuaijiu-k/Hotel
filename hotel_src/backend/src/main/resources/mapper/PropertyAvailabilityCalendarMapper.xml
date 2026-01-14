@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hotel.management.mapper.PropertyAvailabilityCalendarMapper">
+
+    <select id="selectByPropertyIdAndDateRange" resultType="com.hotel.management.entity.PropertyAvailabilityCalendar">
+        SELECT * FROM property_availability_calendar
+        WHERE property_id = #{propertyId}
+          AND date BETWEEN #{startDate} AND #{endDate}
+        ORDER BY date ASC
+    </select>
+
+    <select id="checkAvailability" resultType="java.lang.Boolean">
+        SELECT COUNT(*) = 0 FROM property_availability_calendar
+        WHERE property_id = #{propertyId}
+          AND date BETWEEN #{startDate} AND #{endDate}
+          AND (availability_status = 0 OR remaining_rooms &lt;= 0)
+    </select>
+
+    <update id="batchUpdateRemainingRooms">
+        UPDATE property_availability_calendar
+        SET remaining_rooms = remaining_rooms + #{change},
+            updated_at = CURRENT_TIMESTAMP
+        WHERE property_id = #{propertyId}
+          AND date BETWEEN #{startDate} AND #{endDate}
+          AND availability_status = 1
+    </update>
+
+    <insert id="batchInsert" parameterType="java.util.List">
+        INSERT INTO property_availability_calendar (property_id, date, availability_status, remaining_rooms, created_at, updated_at)
+        VALUES
+        <foreach collection="availabilityList" item="item" separator=",">
+            (#{item.propertyId}, #{item.date}, #{item.availabilityStatus}, #{item.remainingRooms}, #{item.createdAt}, #{item.updatedAt})
+        </foreach>
+    </insert>
+</mapper>

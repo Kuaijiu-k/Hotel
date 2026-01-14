@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hotel.management.mapper.ReviewMapper">
+
+    <select id="selectByPropertyId" resultType="com.hotel.management.entity.Review">
+        SELECT * FROM reviews
+        WHERE property_id = #{propertyId}
+        <if test="status != null">
+            AND status = #{status}
+        </if>
+        ORDER BY created_at DESC
+    </select>
+
+    <select id="selectByUserId" resultType="com.hotel.management.entity.Review">
+        SELECT * FROM reviews
+        WHERE user_id = #{userId}
+        ORDER BY created_at DESC
+    </select>
+
+    <select id="selectByOrderId" resultType="com.hotel.management.entity.Review">
+        SELECT * FROM reviews
+        WHERE order_id = #{orderId}
+    </select>
+
+    <select id="selectAverageRatingByPropertyId" resultType="java.lang.Double">
+        SELECT AVG(rating) FROM reviews
+        WHERE property_id = #{propertyId}
+          AND status = 1
+    </select>
+
+    <select id="selectWithPagination" resultType="com.hotel.management.entity.Review">
+        SELECT * FROM reviews
+        WHERE 1=1
+        <if test="propertyId != null">
+            AND property_id = #{propertyId}
+        </if>
+        <if test="userId != null">
+            AND user_id = #{userId}
+        </if>
+        <if test="status != null">
+            AND status = #{status}
+        </if>
+        <if test="rating != null">
+            AND rating = #{rating}
+        </if>
+        ORDER BY created_at DESC
+        LIMIT #{offset}, #{limit}
+    </select>
+</mapper>

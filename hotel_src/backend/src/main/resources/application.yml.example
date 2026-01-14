@@ -1,0 +1,86 @@
+# ================================================
+# 酒店管理系统配置文件示例
+# Hotel Management System Configuration Example
+# ================================================
+# 使用说明 / Instructions:
+# 1. 复制此文件并重命名为 application.yml
+#    Copy this file and rename to application.yml
+# 2. 将下方占位符替换为你的实际配置值
+#    Replace placeholders below with your actual values
+# ================================================
+
+server:
+  port: 92
+  address: 0.0.0.0  # 允许局域网访问
+  servlet:
+    context-path: /
+
+spring:
+  datasource:
+    # 数据库连接URL / Database connection URL
+    url: jdbc:mysql://localhost:3306/hotel_management?useUnicode=true&characterEncoding=utf-8&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai
+    # MySQL用户名 / MySQL username (default: root)
+    username: your_mysql_username
+    # MySQL密码 / MySQL password
+    password: your_mysql_password
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 50MB
+
+# ================================================
+# JWT配置 / JWT Configuration
+# ================================================
+jwt:
+  # JWT密钥，需要Base64编码，至少64字节
+  # JWT secret key, must be Base64 encoded, at least 64 bytes
+  # 生成方法 / Generate method:
+  # echo -n "your_secret_string_at_least_64_characters_long_for_security" | base64
+  secret: your_jwt_secret_key_base64_encoded_at_least_64_bytes
+  expiration: 86400000  # 24小时（毫秒）/ 24 hours in milliseconds
+
+# MyBatis Plus配置
+mybatis-plus:
+  mapper-locations: classpath:mapper/**/*.xml
+  type-aliases-package: com.hotel.management.entity
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+# ================================================
+# 阿里云OSS配置 / Aliyun OSS Configuration
+# ================================================
+# 获取方式 / How to get:
+# 1. 登录阿里云控制台 https://www.aliyun.com
+# 2. 进入 RAM 访问控制 -> 用户 -> 创建AccessKey
+# 3. 进入 OSS 对象存储 -> 创建 Bucket
+# ================================================
+aliyun:
+  oss:
+    # OSS服务端点 / OSS endpoint (根据Bucket所在区域选择)
+    endpoint: https://oss-cn-hangzhou.aliyuncs.com
+    # 阿里云AccessKey ID
+    access-key-id: your_aliyun_access_key_id
+    # 阿里云AccessKey Secret
+    access-key-secret: your_aliyun_access_key_secret
+    # OSS Bucket名称 / Bucket name
+    bucket-name: your_bucket_name
+    # Bucket所在区域 / Bucket region
+    region: cn-hangzhou
+    # 上传文件夹路径 / Upload folder path
+    folder: hotel/properties
+
+# ================================================
+# AI配置（通义千问）/ AI Configuration (Qwen)
+# ================================================
+# 获取方式 / How to get:
+# 1. 访问 https://dashscope.aliyun.com
+# 2. 注册/登录后创建API Key
+# ================================================
+ai:
+  qwen:
+    # 通义千问API密钥 / Qwen API Key
+    api-key: your_qwen_api_key
+    base-url: https://dashscope.aliyuncs.com/api/v1
+    model: qwen3-max

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hotel.management.mapper.PropertyPriceCalendarMapper">
+
+    <select id="selectByPropertyIdAndDateRange" resultType="com.hotel.management.entity.PropertyPriceCalendar">
+        SELECT * FROM property_price_calendar
+        WHERE property_id = #{propertyId}
+          AND date BETWEEN #{startDate} AND #{endDate}
+        ORDER BY date ASC
+    </select>
+
+    <insert id="batchInsert" parameterType="java.util.List">
+        INSERT INTO property_price_calendar (property_id, date, price, price_type, created_at, updated_at)
+        VALUES
+        <foreach collection="priceList" item="item" separator=",">
+            (#{item.propertyId}, #{item.date}, #{item.price}, #{item.priceType}, #{item.createdAt}, #{item.updatedAt})
+        </foreach>
+    </insert>
+
+    <delete id="deleteByPropertyId">
+        DELETE FROM property_price_calendar WHERE property_id = #{propertyId}
+    </delete>
+</mapper>

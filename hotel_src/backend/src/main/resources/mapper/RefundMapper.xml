@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hotel.management.mapper.RefundMapper">
+
+    <select id="selectByOrderId" resultType="com.hotel.management.entity.Refund">
+        SELECT * FROM refunds
+        WHERE order_id = #{orderId}
+        ORDER BY created_at DESC
+    </select>
+
+    <select id="selectByPaymentId" resultType="com.hotel.management.entity.Refund">
+        SELECT * FROM refunds
+        WHERE payment_id = #{paymentId}
+        ORDER BY created_at DESC
+    </select>
+
+    <select id="selectByRefundNo" resultType="com.hotel.management.entity.Refund">
+        SELECT * FROM refunds
+        WHERE refund_no = #{refundNo}
+    </select>
+
+    <select id="selectByTransactionId" resultType="com.hotel.management.entity.Refund">
+        SELECT * FROM refunds
+        WHERE transaction_id = #{transactionId}
+    </select>
+
+    <select id="selectByUserIdAndStatus" resultType="com.hotel.management.entity.Refund">
+        SELECT * FROM refunds
+        WHERE user_id = #{userId}
+        <if test="status != null">
+            AND refund_status = #{status}
+        </if>
+        ORDER BY created_at DESC
+    </select>
+</mapper>

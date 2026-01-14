@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hotel.management.mapper.AuditLogMapper">
+
+    <select id="selectByOperatorId" resultType="com.hotel.management.entity.AuditLog">
+        SELECT * FROM audit_logs
+        WHERE operator_id = #{operatorId}
+        <if test="startTime != null">
+            AND created_at &gt;= #{startTime}
+        </if>
+        <if test="endTime != null">
+            AND created_at &lt;= #{endTime}
+        </if>
+        ORDER BY created_at DESC
+    </select>
+
+    <select id="selectByModule" resultType="com.hotel.management.entity.AuditLog">
+        SELECT * FROM audit_logs
+        WHERE operation_module = #{module}
+        <if test="startTime != null">
+            AND created_at &gt;= #{startTime}
+        </if>
+        <if test="endTime != null">
+            AND created_at &lt;= #{endTime}
+        </if>
+        ORDER BY created_at DESC
+    </select>
+
+    <select id="selectByOperationType" resultType="com.hotel.management.entity.AuditLog">
+        SELECT * FROM audit_logs
+        WHERE operation_type = #{operationType}
+        <if test="startTime != null">
+            AND created_at &gt;= #{startTime}
+        </if>
+        <if test="endTime != null">
+            AND created_at &lt;= #{endTime}
+        </if>
+        ORDER BY created_at DESC
+    </select>
+
+    <select id="selectWithPagination" resultType="com.hotel.management.entity.AuditLog">
+        SELECT * FROM audit_logs
+        WHERE 1=1
+        <if test="operatorId != null">
+            AND operator_id = #{operatorId}
+        </if>
+        <if test="module != null and module != ''">
+            AND operation_module = #{module}
+        </if>
+        <if test="operationType != null and operationType != ''">
+            AND operation_type = #{operationType}
+        </if>
+        <if test="startTime != null">
+            AND created_at &gt;= #{startTime}
+        </if>
+        <if test="endTime != null">
+            AND created_at &lt;= #{endTime}
+        </if>
+        ORDER BY created_at DESC
+        LIMIT #{offset}, #{limit}
+    </select>
+
+    <delete id="deleteBeforeTime">
+        DELETE FROM audit_logs
+        WHERE created_at &lt; #{beforeTime}
+    </delete>
+</mapper>
